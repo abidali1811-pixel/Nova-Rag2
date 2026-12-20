@@ -25,11 +25,12 @@ Service centers. The Pune service center is open Monday to Friday, 10 AM to 6 PM
 Payments. Cash on Delivery is available only for orders below Rs. 1,00,000."""
 
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
-DEFAULT_INDEX_NAME = "novatech-rag"
+DEFAULT_ASSISTANT_NAME = os.getenv("ASSISTANT_NAME", "RAHg")
+DEFAULT_INDEX_NAME = "rahg-rag"
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
-UNKNOWN_ANSWER = "I don't know, please contact NovaTech support."
+UNKNOWN_ANSWER = "I don't know; the document doesn't provide that information."
 RULES = (
-    "You are NovaTech's customer support assistant. "
+    f"You are {DEFAULT_ASSISTANT_NAME}, a helpful assistant for the uploaded document. "
     "Answer only using the supplied context. If the answer is not in the context, "
     f"say exactly: {UNKNOWN_ANSWER} Keep it short and friendly."
 )
@@ -125,9 +126,9 @@ def answer_question(question, index, namespace, embedder, groq_api_key, model, t
     return content
 
 
-st.set_page_config(page_title="NovaTech RAG Support", page_icon="💬")
-st.title("NovaTech Support")
-st.caption("Ask questions about NovaTech policies using your own PDF or the sample document.")
+st.set_page_config(page_title=f"{DEFAULT_ASSISTANT_NAME} RAG System", page_icon="💬")
+st.title(f"{DEFAULT_ASSISTANT_NAME} RAG System")
+st.caption("Ask questions about any uploaded PDF or use the built-in sample document.")
 
 with st.sidebar:
     st.header("Setup")
@@ -136,7 +137,7 @@ with st.sidebar:
     groq_model = st.text_input("Groq model", value=DEFAULT_GROQ_MODEL)
     uploaded_pdf = st.file_uploader("Upload a PDF", type=["pdf"])
     use_sample = st.checkbox(
-        "Use the built-in NovaTech sample if no PDF is uploaded",
+        "Use the built-in sample if no PDF is uploaded",
         value=True,
     )
     chunk_size = st.slider("Chunk size", min_value=200, max_value=1500, value=500)
