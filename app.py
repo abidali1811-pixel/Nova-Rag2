@@ -126,8 +126,8 @@ def answer_question(question, index, namespace, embedder, groq_api_key, model, t
     return content
 
 
-st.set_page_config(page_title=f"{DEFAULT_ASSISTANT_NAME} RAG System", page_icon="💬")
-st.title(f"{DEFAULT_ASSISTANT_NAME} RAG System")
+st.set_page_config(page_title="RAG system", page_icon="💬")
+st.title("RAG system")
 st.caption("Ask questions about any uploaded PDF or use the built-in sample document.")
 
 with st.sidebar:
