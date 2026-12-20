@@ -26,7 +26,7 @@ Payments. Cash on Delivery is available only for orders below Rs. 1,00,000."""
 
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 DEFAULT_ASSISTANT_NAME = os.getenv("ASSISTANT_NAME", "RAHg")
-DEFAULT_INDEX_NAME = "rahg-rag"
+DEFAULT_INDEX_NAME = "rag-system"
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
 UNKNOWN_ANSWER = "I don't know; the document doesn't provide that information."
 RULES = (
